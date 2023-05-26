@@ -37,6 +37,9 @@ MonoBehaviour:
   - Name: options-snaprotate
     Guid: 7dae737f4f71c5d4b9c476e40a9b3a9d
     Asset: {fileID: 11400000, guid: 7dae737f4f71c5d4b9c476e40a9b3a9d, type: 2}
+  - Name: test_counter
+    Guid: 7e47cfec93a441346a2afc3ecdfefe3f
+    Asset: {fileID: 11400000, guid: 7e47cfec93a441346a2afc3ecdfefe3f, type: 2}
   - Name: storyteller locator
     Guid: 85a4a29d31b08ac4483a67cbd6781dae
     Asset: {fileID: 11400000, guid: 85a4a29d31b08ac4483a67cbd6781dae, type: 2}

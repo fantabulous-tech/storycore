@@ -132,7 +132,6 @@ GameObject:
   m_Component:
   - component: {fileID: 246056277}
   - component: {fileID: 246056279}
-  - component: {fileID: 246056278}
   m_Layer: 5
   m_Name: TMP SubMeshUI [Font Awesome Solid Symbols SDF Material + LiberationSans
     SDF Atlas]
@@ -160,34 +159,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &246056278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 246056276}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 058cba836c1846c3aa1c5fd2e28aea77, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_spriteAsset: {fileID: 0}
-  m_material: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
-  m_isDefaultMaterial: 0
-  m_padding: 8.562501
-  m_canvasRenderer: {fileID: 246056279}
-  m_TextComponent: {fileID: 1956418920}
-  m_materialReferenceIndex: 1
 --- !u!222 &246056279
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -208,6 +179,10 @@ PrefabInstance:
       value: '[SpawnPoint]'
       objectReference: {fileID: 0}
     - target: {fileID: 4308269379842076, guid: 1bd3481d1a1e70c4cab5e32e4d99b7f4, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308269379842076, guid: 1bd3481d1a1e70c4cab5e32e4d99b7f4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.05
       objectReference: {fileID: 0}
@@ -220,6 +195,10 @@ PrefabInstance:
       value: 19.9
       objectReference: {fileID: 0}
     - target: {fileID: 4308269379842076, guid: 1bd3481d1a1e70c4cab5e32e4d99b7f4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.000014334915
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308269379842076, guid: 1bd3481d1a1e70c4cab5e32e4d99b7f4, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
@@ -230,14 +209,6 @@ PrefabInstance:
     - target: {fileID: 4308269379842076, guid: 1bd3481d1a1e70c4cab5e32e4d99b7f4, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4308269379842076, guid: 1bd3481d1a1e70c4cab5e32e4d99b7f4, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.000014334915
-      objectReference: {fileID: 0}
-    - target: {fileID: 4308269379842076, guid: 1bd3481d1a1e70c4cab5e32e4d99b7f4, type: 3}
-      propertyPath: m_RootOrder
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4308269379842076, guid: 1bd3481d1a1e70c4cab5e32e4d99b7f4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -263,7 +234,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1281846432}
   - component: {fileID: 1281846434}
-  - component: {fileID: 1281846433}
   m_Layer: 5
   m_Name: TMP SubMeshUI [Font Awesome Solid Symbols SDF Material + LiberationSans
     SDF Atlas]
@@ -291,34 +261,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1281846433
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1281846431}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 058cba836c1846c3aa1c5fd2e28aea77, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_spriteAsset: {fileID: 0}
-  m_material: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
-  m_isDefaultMaterial: 0
-  m_padding: 8.562501
-  m_canvasRenderer: {fileID: 1281846434}
-  m_TextComponent: {fileID: 1919706686}
-  m_materialReferenceIndex: 1
 --- !u!222 &1281846434
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -339,6 +281,10 @@ PrefabInstance:
       value: MovePoint
       objectReference: {fileID: 0}
     - target: {fileID: 4196796365332750, guid: 51f6a83804d8f5241a97a2eca58ec439, type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4196796365332750, guid: 51f6a83804d8f5241a97a2eca58ec439, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.011201343
       objectReference: {fileID: 0}
@@ -351,6 +297,10 @@ PrefabInstance:
       value: 15.709525
       objectReference: {fileID: 0}
     - target: {fileID: 4196796365332750, guid: 51f6a83804d8f5241a97a2eca58ec439, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.0000029504295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4196796365332750, guid: 51f6a83804d8f5241a97a2eca58ec439, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
@@ -361,14 +311,6 @@ PrefabInstance:
     - target: {fileID: 4196796365332750, guid: 51f6a83804d8f5241a97a2eca58ec439, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4196796365332750, guid: 51f6a83804d8f5241a97a2eca58ec439, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.0000029504295
-      objectReference: {fileID: 0}
-    - target: {fileID: 4196796365332750, guid: 51f6a83804d8f5241a97a2eca58ec439, type: 3}
-      propertyPath: m_RootOrder
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4196796365332750, guid: 51f6a83804d8f5241a97a2eca58ec439, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -384,13 +326,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 114329851017027112, guid: 51f6a83804d8f5241a97a2eca58ec439,
         type: 3}
-      propertyPath: m_textInfo.characterCount
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 114329851017027112, guid: 51f6a83804d8f5241a97a2eca58ec439,
-        type: 3}
-      propertyPath: m_textInfo.wordCount
-      value: 1
+      propertyPath: m_text
+      value: Enter
       objectReference: {fileID: 0}
     - target: {fileID: 114329851017027112, guid: 51f6a83804d8f5241a97a2eca58ec439,
         type: 3}
@@ -404,8 +341,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 114329851017027112, guid: 51f6a83804d8f5241a97a2eca58ec439,
         type: 3}
-      propertyPath: m_text
-      value: Enter
+      propertyPath: m_textInfo.wordCount
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114329851017027112, guid: 51f6a83804d8f5241a97a2eca58ec439,
+        type: 3}
+      propertyPath: m_textInfo.characterCount
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 51f6a83804d8f5241a97a2eca58ec439, type: 3}
@@ -615,13 +557,12 @@ MonoBehaviour:
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_outlineColor:
-    serializedVersion: 2
-    rgba: 4278190080
   m_fontSize: 40.6
   m_fontSizeBase: 40.6
   m_fontWeight: 400
@@ -629,7 +570,9 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_textAlignment: 1026
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 1024
+  m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -639,10 +582,8 @@ MonoBehaviour:
   m_enableWordWrapping: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
-  m_firstOverflowCharacterIndex: -1
   m_linkedTextComponent: {fileID: 0}
-  m_isLinkedTextComponent: 0
-  m_isTextTruncated: 0
+  parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
@@ -650,40 +591,18 @@ MonoBehaviour:
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
-  m_ignoreRectMaskCulling: 0
-  m_ignoreCulling: 1
   m_horizontalMapping: 0
   m_verticalMapping: 0
   m_uvLineOffset: 0
   m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
   m_VertexBufferAutoSizeReduction: 1
-  m_firstVisibleCharacter: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
   m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_textInfo:
-    textComponent: {fileID: 1919706686}
-    characterCount: 32
-    spriteCount: 0
-    spaceCount: 4
-    wordCount: 5
-    linkCount: 0
-    lineCount: 2
-    pageCount: 1
-    materialCount: 1
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_spriteAnimator: {fileID: 0}
   m_hasFontAssetChanged: 0
-  m_subTextObjects:
-  - {fileID: 0}
-  - {fileID: 1281846433}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1919706687
@@ -752,7 +671,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: -1
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -773,13 +692,12 @@ MonoBehaviour:
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_outlineColor:
-    serializedVersion: 2
-    rgba: 4278190080
   m_fontSize: 110.3
   m_fontSizeBase: 110.3
   m_fontWeight: 400
@@ -787,7 +705,9 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_textAlignment: 1026
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 1024
+  m_textAlignment: 65535
   m_characterSpacing: -2.6
   m_wordSpacing: 0
   m_lineSpacing: -40
@@ -797,10 +717,8 @@ MonoBehaviour:
   m_enableWordWrapping: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
-  m_firstOverflowCharacterIndex: -1
   m_linkedTextComponent: {fileID: 0}
-  m_isLinkedTextComponent: 0
-  m_isTextTruncated: 0
+  parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
@@ -808,40 +726,18 @@ MonoBehaviour:
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
-  m_ignoreRectMaskCulling: 0
-  m_ignoreCulling: 1
   m_horizontalMapping: 0
   m_verticalMapping: 0
   m_uvLineOffset: 0
   m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
   m_VertexBufferAutoSizeReduction: 1
-  m_firstVisibleCharacter: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
   m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_textInfo:
-    textComponent: {fileID: 1956418920}
-    characterCount: 2
-    spriteCount: 0
-    spaceCount: 0
-    wordCount: 1
-    linkCount: 0
-    lineCount: 1
-    pageCount: 1
-    materialCount: 1
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_spriteAnimator: {fileID: 0}
   m_hasFontAssetChanged: 0
-  m_subTextObjects:
-  - {fileID: 0}
-  - {fileID: 246056278}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &1956418921
@@ -856,8 +752,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8986a261cec44bc3ad590e8235fa1488, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_RangeVariable: {fileID: 11400000, guid: e3ce4c87c8e69814580dcf60c55023da, type: 2}
+  m_Variable: {fileID: 11400000, guid: 7e47cfec93a441346a2afc3ecdfefe3f, type: 2}
   m_Label: {fileID: 1956418920}
+  m_OptionalStringFormat: 
+  OnChanged:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!222 &1956418922
 CanvasRenderer:
   m_ObjectHideFlags: 0
