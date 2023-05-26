@@ -21,5 +21,5 @@ EditorBuildSettings:
     path: Assets/_Scenes/Office.unity
     guid: af7890d03697ee447b83e63014566013
   m_configObjects:
-    com.unity.addressableassets: {fileID: 11400000, guid: 3002360d1a4b72045a04bb3f28284ffb,
+    com.unity.addressableassets: {fileID: 11400000, guid: 5e544edcc2c3ab44493627035f59e63b,
       type: 2}
