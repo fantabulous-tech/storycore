@@ -31,6 +31,9 @@ MonoBehaviour:
   - Name: command bucket
     Guid: 4c5dbad53e5169447ab461d3e38969b3
     Asset: {fileID: 11400000, guid: 4c5dbad53e5169447ab461d3e38969b3, type: 2}
+  - Name: addressable audio bucket
+    Guid: 591e26fbdfabd8b4fb594293be094065
+    Asset: {fileID: 11400000, guid: 591e26fbdfabd8b4fb594293be094065, type: 2}
   - Name: scene bucket
     Guid: 62a253973a22d09488c16b0dbad723cf
     Asset: {fileID: 11400000, guid: 62a253973a22d09488c16b0dbad723cf, type: 2}
