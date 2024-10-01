@@ -1,4 +1,5 @@
 ﻿using System;
+using AddressableCore.AssetBuckets;
 using CoreUtils;
 using CoreUtils.AssetBuckets;
 using StoryCore.Commands;
@@ -16,7 +17,7 @@ namespace StoryCore {
         [SerializeField] private GameVariableSpawnPoint m_CurrentSpawnPoint;
         [SerializeField] private StoryTeller m_StoryTeller;
         [SerializeField] private GameVariableBool m_IsJournalOpen;
-        [SerializeField, AutoFillAsset] private VOBucket m_VO;
+        [SerializeField, AutoFillAsset] private AddressableVOBucket m_VO;
         [SerializeField, AutoFillAsset] private TextReplacementConfig m_TextReplacementConfig; 
 
         public static CommandHandler CommandRecenter => Exists ? Instance.m_CommandRecenter : null;
@@ -24,7 +25,7 @@ namespace StoryCore {
         public static GameVariableSpawnPoint CurrentSpawnPoint => Exists ? Instance.m_CurrentSpawnPoint : null;
         public static StoryTeller StoryTeller => Exists ? Instance.m_StoryTeller : null;
         public static GameVariableBool IsJournalOpen => Exists ? Instance.m_IsJournalOpen : null;
-        public static VOBucket VO => Exists ? Instance.m_VO : null;
+        public static AddressableVOBucket VO => Exists ? Instance.m_VO : null;
         public static TextReplacementConfig TextReplacementConfig => Exists ? Instance.m_TextReplacementConfig : null;
 
         private void Awake() {

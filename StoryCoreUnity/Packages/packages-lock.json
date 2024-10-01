@@ -183,13 +183,12 @@
       "url": "https://packages.unity.com"
     },
     "tech.fantabulous.coreutils": {
-      "version": "1.0.22",
+      "version": "file:CoreUtils",
       "depth": 0,
-      "source": "registry",
+      "source": "embedded",
       "dependencies": {
         "com.unity.textmeshpro": "2.1.1"
-      },
-      "url": "https://package.openupm.com"
+      }
     },
     "com.unity.modules.ai": {
       "version": "1.0.0",

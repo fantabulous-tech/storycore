@@ -1,0 +1,169 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Addressable VO Bucket
+  m_EditorClassIdentifier: 
+  m_GroupName: Addressable VO Bucket
+  m_Data:
+    m_SerializedData: []
+  m_GUID: d26f4e252884c794386e2f41d18ad66b
+  m_SerializeEntries:
+  - m_GUID: 119101f98104e90458e76ab3477d4b5c
+    m_Address: scenario_test.15-2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 1d4f1fe436e11fd46b46c462506bf960
+    m_Address: scenario_test.14-3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 3529825296bf73d48a5bfe42d67d121b
+    m_Address: scenario_test.13-3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 3708b7d78f23aae41a5b2b11786f258c
+    m_Address: scenario_test.14-4
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 390d2a53470284044b552bf952d617bd
+    m_Address: scenario_test.13
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 47835166b140db94b80b94fa78a26a60
+    m_Address: scenario_test.11
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 4d1db4ec6c4587d4db44969a62c33fab
+    m_Address: scenario_test.08
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 6a68c9d13ee45c4468c63da652d07f08
+    m_Address: scenario_test.14
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 709577aefc8cfc34995dfba0f387a9a3
+    m_Address: scenario_test.09
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 7701565d95c9f8d4c8d22a24e73bd82d
+    m_Address: scenario_test.16-3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 941f9f4968815a34f832c7ceca51b078
+    m_Address: scenario_test.13-2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 94476c5628c33ae4fbac8632c712eb28
+    m_Address: scenario_test.16-2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 972b111b352cf494e95a313089006e32
+    m_Address: scenario_test.02
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: 9f2c34d57ee04a34880e8aed9b3a2c8a
+    m_Address: scenario_test.05
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: a8abf353c7f1b484daa3628ee31d55e3
+    m_Address: scenario_test.15
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: ab8f0d8fbedce84418bb8290cff847e4
+    m_Address: scenario_test.03
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: ba676699071b89a4eb27a3dd35b2fc4c
+    m_Address: scenario_test.16
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: cb23c96136caca04e81177fa760e1048
+    m_Address: scenario_test.04
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: cd280206bb138704bb1517a2c78232e4
+    m_Address: scenario_test.12
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: d0117be25c41f5047aa8ca6b06bfd53c
+    m_Address: scenario_test.01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: d2be32f0dda83e34582e2235afb42546
+    m_Address: scenario_test.10
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: e3da8b9840125cd4b8a96ff8976570ca
+    m_Address: scenario_test.07
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: f4b05ac3688c5aa4fb72b161fa9258fb
+    m_Address: scenario_test.14-2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: fca0f637014daba4a8cff140aec6e45f
+    m_Address: scenario_test.06
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: f7bdb9dd58344f143b6ef28345c3a2b7, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: d4c123a1df55f6447b9f79579d665f1b, type: 2}
+    - {fileID: 11400000, guid: 2c63507316886de4c9248293767569d6, type: 2}

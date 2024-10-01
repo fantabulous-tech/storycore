@@ -24,6 +24,8 @@
 
 - /wait 1
 
+This is a line with missing vo. #999
+
 Hello. #01
 This demo shows off how Ink and Unity  #02
 can be integrated to quickly load environments  #03

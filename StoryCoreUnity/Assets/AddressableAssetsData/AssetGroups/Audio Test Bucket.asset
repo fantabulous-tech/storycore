@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Audio Test Bucket
+  m_EditorClassIdentifier: 
+  m_GroupName: Audio Test Bucket
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 32a363bd85f94924ab44de0bc609a9c9
+  m_SerializeEntries:
+  - m_GUID: 05ddde5c23343d64c8cfe5d38dda1e81
+    m_Address: door-bell
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: c12115d1e1e1093409f2a54e16569b27
+    m_Address: background-piano
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: d9f1405472d92f347a515c4a6d728f0f
+    m_Address: Book_open
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  - m_GUID: e4ddb6ebd1f56464eb2239050ea47e73
+    m_Address: Book_close
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    m_MainAsset: {fileID: 0}
+    m_TargetAsset: {fileID: 0}
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: f7bdb9dd58344f143b6ef28345c3a2b7, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 109ac00fa27efa543b672ffdc3099580, type: 2}
+    - {fileID: 11400000, guid: 01f54e65ffe2c6a41b64c8967925fcf4, type: 2}

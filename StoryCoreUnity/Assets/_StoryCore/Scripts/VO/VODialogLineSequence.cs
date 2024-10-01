@@ -6,36 +6,24 @@ using Ink.Runtime;
 using Polyglot;
 using RogoDigital.Lipsync;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace StoryCore {
 
     public class VODialogLineSequence : DialogLineSequence, ILocalize {
         protected readonly string m_OriginalText;
         private readonly string m_LineId;
+        private LipSyncData m_Clip;
         private readonly Regex m_NumberRegex = new Regex(@"^[0-9]+$");
 
-        private LipSyncData m_Clip;
-        private bool m_ClipSearched;
         private string m_LocalizationKey;
         private IPerformLipSync m_Character;
+        private AsyncOperationHandle<LipSyncData> m_AsyncLoadHandle;
 
-        protected override bool UseSubtitles => !Clip || Localization.Instance.SelectedLanguage != Language.English || m_StoryTeller.UseSubtitles && base.UseSubtitles;
+        protected override bool UseSubtitles => !m_Clip || Localization.Instance.SelectedLanguage != Language.English || m_StoryTeller.UseSubtitles && base.UseSubtitles;
 
-        private LipSyncData Clip {
-            get {
-                if (m_ClipSearched) {
-                    return m_Clip;
-                }
 
-                string section = m_Section.IsNullOrEmpty() ? "" : m_Section + ".";
-                m_Clip = m_LineId.IsNullOrEmpty() ? null : GetVO(m_LineId);
-                m_LocalizationKey = m_Clip ? section + m_Clip.name.ReplaceRegex("-[0-9]+$", "") : m_LineId;
-                Localization.Instance.AddOnLocalizeEvent(this);
-                m_ClipSearched = true;
-                return m_Clip;
-            }
-        }
-        
         public VODialogLineSequence(StoryTeller storyTeller, string text, string section) : base(storyTeller, text, section) {
             Story story = m_StoryTeller.Story;
             m_OriginalText = text;
@@ -60,6 +48,10 @@ namespace StoryCore {
             m_LineId = section + prefix;
         }
 
+        protected virtual AsyncOperationHandle<LipSyncData> GetVOAsync(string lineId) {
+            return Globals.VO.GetVOAsync(lineId);
+        }
+
         protected virtual LipSyncData GetVO(string lineId) {
             return Globals.VO.Get(lineId);
         }
@@ -69,10 +61,35 @@ namespace StoryCore {
         }
 
         public override void Start() {
-            base.Start();
 
-            if (Clip != null) {
-                Play(Clip, m_Section);
+            if (m_LineId.IsNullOrEmpty()) {
+                StartContinued();
+                return;
+            }
+
+            try {
+                m_AsyncLoadHandle = GetVOAsync(m_LineId);
+                if (m_AsyncLoadHandle.IsValid()) {
+                    m_AsyncLoadHandle.Completed += handle => StartContinued(handle.Result);
+                } else {
+                    StartContinued();
+                }
+            }
+            catch (Exception e) {
+                Debug.LogWarning(e.Message);
+                StartContinued();
+            }
+        }
+
+        private void StartContinued(LipSyncData clip = null) {
+            m_Clip = clip;
+            base.Start();
+            string section = m_Section.IsNullOrEmpty() ? "" : m_Section + ".";
+            m_LocalizationKey = m_Clip ? section + m_Clip.name.ReplaceRegex("-[0-9]+$", "") : m_LineId;
+            Localization.Instance.AddOnLocalizeEvent(this);
+
+            if (m_Clip != null) {
+                Play(m_Clip, m_Section);
             } else {
                 if (m_StoryTeller.FocusedCharacter is IPerformLipSync lipSyncCharacter) {
                     lipSyncCharacter.StopLipSync();
@@ -83,18 +100,22 @@ namespace StoryCore {
         }
 
         protected override float GetDuration() {
-            return Clip != null ? Clip.length + GetPunctuationPause(m_OriginalText) : base.GetDuration();
+            return m_Clip != null ? m_Clip.length + GetPunctuationPause(m_OriginalText) : base.GetDuration();
         }
 
         public override void Interrupt() {
             base.Interrupt();
-            if (Clip != null) {
-                Stop(Clip, m_Section);
+            if (m_Clip != null) {
+                Stop(m_Clip, m_Section);
             }
         }
 
         protected override void OnComplete() {
-            if (Clip == null) {
+            if (m_AsyncLoadHandle.IsValid()) {
+                Addressables.Release(m_AsyncLoadHandle);
+            }
+
+            if (m_Clip == null) {
                 base.OnComplete();
                 return;
             }

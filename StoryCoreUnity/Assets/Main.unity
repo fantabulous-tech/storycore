@@ -3397,7 +3397,7 @@ MonoBehaviour:
     type: 2}
   m_StoryTeller: {fileID: 1590457926}
   m_IsJournalOpen: {fileID: 11400000, guid: 398e91aadb7a2ef44aa506e9fbeb7a00, type: 2}
-  m_VO: {fileID: 11400000, guid: f6f62ea56bb9d8940a4e822feb9a18ab, type: 2}
+  m_VO: {fileID: 11400000, guid: e07b0b8378877154f98bb09bca93c2ca, type: 2}
   m_TextReplacementConfig: {fileID: 11400000, guid: 5dc15c15b48d95b41b0a3cba303e9bc1,
     type: 2}
 --- !u!114 &766679924

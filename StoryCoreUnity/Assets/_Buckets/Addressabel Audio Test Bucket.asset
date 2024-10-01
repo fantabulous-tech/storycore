@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36852676f30b3484fa4794e57629b327, type: 3}
+  m_Name: Addressabel Audio Test Bucket
+  m_EditorClassIdentifier: 
+  m_BucketName: 
+  m_Sources:
+  - {fileID: 102900000, guid: daccf17cffc6b79429294dd4c9529d79, type: 3}
+  - {fileID: 102900000, guid: 27fa7c7cf4b13a048a72e85e2e5d95c2, type: 3}
+  m_ManualUpdate: 0
+  m_Settings: {fileID: 11400000, guid: f7bdb9dd58344f143b6ef28345c3a2b7, type: 2}
+  m_Group: {fileID: 11400000, guid: 976bdc5a7cd5a9444bbf895500b9cfd9, type: 2}

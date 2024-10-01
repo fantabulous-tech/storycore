@@ -55,9 +55,6 @@ MonoBehaviour:
   - Name: options bucket
     Guid: d32673e48a90a964ca03b3af06c2b528
     Asset: {fileID: 11400000, guid: d32673e48a90a964ca03b3af06c2b528, type: 2}
-  - Name: vo bucket
-    Guid: f6f62ea56bb9d8940a4e822feb9a18ab
-    Asset: {fileID: 11400000, guid: f6f62ea56bb9d8940a4e822feb9a18ab, type: 2}
   - Name: audio music bucket
     Guid: fb28201a534feec42925bfb2d9d7f855
     Asset: {fileID: 11400000, guid: fb28201a534feec42925bfb2d9d7f855, type: 2}

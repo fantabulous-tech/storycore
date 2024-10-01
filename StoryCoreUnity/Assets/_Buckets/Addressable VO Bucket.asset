@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b875c0bb87484494a52bd96ee1babf60, type: 3}
+  m_Name: Addressable VO Bucket
+  m_EditorClassIdentifier: 
+  m_BucketName: 
+  m_Sources:
+  - {fileID: 102900000, guid: 927182d6dfdca6440900231476a7591f, type: 3}
+  m_ManualUpdate: 0
+  m_ItemNames:
+  - scenario_test.15-2
+  - scenario_test.14-3
+  - scenario_test.13-3
+  - scenario_test.14-4
+  - scenario_test.13
+  - scenario_test.11
+  - scenario_test.08
+  - scenario_test.14
+  - scenario_test.09
+  - scenario_test.16-3
+  - scenario_test.13-2
+  - scenario_test.16-2
+  - scenario_test.02
+  - scenario_test.05
+  - scenario_test.15
+  - scenario_test.03
+  - scenario_test.16
+  - scenario_test.04
+  - scenario_test.12
+  - scenario_test.01
+  - scenario_test.10
+  - scenario_test.07
+  - scenario_test.14-2
+  - scenario_test.06
