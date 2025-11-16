@@ -927,7 +927,7 @@ namespace RootMotion.Dynamics
         // Update this Muscle
         public virtual void Update(float pinWeightMaster, float muscleWeightMaster, float muscleSpring, float muscleDamper, float pinPow, float pinDistanceFalloff, bool rotationTargetChanged, bool angularPinning, float deltaTime)
         {
-            state.velocity = rigidbody.velocity;
+            state.velocity = rigidbody.linearVelocity;
             state.angularVelocity = rigidbody.angularVelocity;
 
             if (state.isDisconnected)
@@ -1120,7 +1120,7 @@ namespace RootMotion.Dynamics
             Vector3 p = posOffset;
             if (deltaTime > 0f) p /= deltaTime;
 
-            Vector3 force = -r.velocity + targetVel + p;
+            Vector3 force = -r.linearVelocity + targetVel + p;
             if (r.useGravity) force -= Physics.gravity * Time.deltaTime;
             force *= w;
             if (pinDistanceFalloff > 0f) force /= 1f + posOffset.sqrMagnitude * pinDistanceFalloff;
