@@ -4,8 +4,8 @@ using CoreUtils.AssetBuckets;
 using StoryCore.Commands;
 using CoreUtils.GameVariables;
 using StoryCore.Utils;
+using StoryCore.VR;
 using UnityEngine;
-using VRTK;
 
 namespace StoryCore {
     public class Globals : Singleton<Globals> {
@@ -28,14 +28,16 @@ namespace StoryCore {
         public static TextReplacementConfig TextReplacementConfig => Exists ? Instance.m_TextReplacementConfig : null;
 
         private void Awake() {
-            VRTK_SDKManager.instance.LoadedSetupChanged += (s, e) => UpdateCamera();
+            if (XRSetupManager.instance != null) {
+                XRSetupManager.instance.LoadedSetupChanged += (s, e) => UpdateCamera();
+            }
             UpdateCamera();
             Ready?.Invoke();
             Ready = null;
         }
 
         private static void UpdateCamera() {
-            Camera cam = VRTK_DeviceFinder.HeadsetCamera();
+            Camera cam = VRDeviceFinder.HeadsetCamera();
 
             if (cam) {
                 UnityUtils.SetUtilCamera(cam);

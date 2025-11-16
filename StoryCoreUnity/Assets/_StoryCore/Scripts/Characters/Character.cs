@@ -6,11 +6,11 @@ using RogoDigital;
 using RogoDigital.Lipsync;
 using RootMotion.FinalIK;
 using StoryCore.Commands;
+using StoryCore.VR;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
-using VRTK;
 using Object = UnityEngine.Object;
 
 namespace StoryCore.Characters {
@@ -98,8 +98,8 @@ namespace StoryCore.Characters {
             SetupAnimator();
             InitTarget();
 
-            if (VRTK_SDKManager.instance != null) {
-                VRTK_SDKManager.instance.LoadedSetupChanged += OnSetupChanged;
+            if (XRSetupManager.instance != null) {
+                XRSetupManager.instance.LoadedSetupChanged += OnSetupChanged;
             }
         }
 
@@ -114,8 +114,8 @@ namespace StoryCore.Characters {
             if (m_Graph.IsValid()) {
                 m_Graph.Destroy();
             }
-            if (VRTK_SDKManager.instance != null) {
-                VRTK_SDKManager.instance.LoadedSetupChanged -= OnSetupChanged;
+            if (XRSetupManager.instance != null) {
+                XRSetupManager.instance.LoadedSetupChanged -= OnSetupChanged;
             }
         }
 
@@ -192,8 +192,8 @@ namespace StoryCore.Characters {
             m_Graph.Play();
         }
 
-        private void OnSetupChanged(VRTK_SDKManager sender, VRTK_SDKManager.LoadedSetupChangeEventArgs e) {
-            if (e.currentSetup != null) {
+        private void OnSetupChanged(object sender, XRSetupChangeEventArgs e) {
+            if (e.newOrigin != null) {
                 InitTarget();
             }
         }

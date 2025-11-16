@@ -5,13 +5,13 @@ using System.Collections.Generic;
 
 // Receives debug entries and custom events (e.g. Clear, Collapse, Filter by Type)
 // and notifies the recycled list view of changes to the list of debug entries
-// 
+//
 // - Vocabulary -
 // Debug/Log entry: a Debug.Log/LogError/LogWarning/LogException/LogAssertion request made by
 //                   the client and intercepted by this manager object
 // Debug/Log item: a visual (uGUI) representation of a debug entry
-// 
-// There can be a lot of debug entries in the system but there will only be a handful of log items 
+//
+// There can be a lot of debug entries in the system but there will only be a handful of log items
 // to show their properties on screen (these log items are recycled as the list is scrolled)
 
 // An enum to represent filtered log types
@@ -144,7 +144,7 @@ namespace IngameDebugConsole
 		// Dictionary to quickly find if a log already exists in collapsedLogEntries
 		private Dictionary<DebugLogEntry, int> collapsedLogEntriesMap;
 
-		// The order the collapsedLogEntries are received 
+		// The order the collapsedLogEntries are received
 		// (duplicate entries have the same index (value))
 		private DebugLogIndexList uncollapsedLogEntriesIndices;
 
@@ -160,8 +160,8 @@ namespace IngameDebugConsole
 		private DebugLogLogcatListener logcatListener;
 #endif
 
-		// External access to log window visibility state. 
-		public bool IsLogWindowVisible 
+		// External access to log window visibility state.
+		public bool IsLogWindowVisible
 		{
 			get
 			{
@@ -467,13 +467,14 @@ namespace IngameDebugConsole
 		{
 			Hide();
 			popupManager.Show();
-            foreach (VRTK.SDK_InputSimulator sim in FindObjectsOfType<VRTK.SDK_InputSimulator>())
-            {
-                if (sim.isActiveAndEnabled)
-                {
-                    sim.lockMouseToView = true;
-                }
-            }
+            // TODO: SDK_InputSimulator replaced by Unity XR Device Simulator
+            // foreach (VRTK.SDK_InputSimulator sim in FindObjectsOfType<VRTK.SDK_InputSimulator>())
+            // {
+            //     if (sim.isActiveAndEnabled)
+            //     {
+            //         sim.lockMouseToView = true;
+            //     }
+            // }
 		}
 
 		// Clear button is clicked

@@ -1,6 +1,10 @@
 ﻿using UnityEngine;
 
 namespace VRTK {
+    /// <summary>
+    /// Custom pointer cursor component (not a VRTK stub)
+    /// Note: Pointer renderer integration deferred to Phase 4 (non-critical)
+    /// </summary>
     public class VRTK_PointerCursor : MonoBehaviour {
         [SerializeField] private GameObject m_FacingObject;
 
@@ -13,10 +17,11 @@ namespace VRTK {
             }
         }
 
-        public VRTK_BezierPointerRenderer Pointer { get; private set; }
+        // Note: Pointer renderer integration deferred - this component is non-critical
+        // public object Pointer { get; private set; }
 
-        public void Init(VRTK_BezierPointerRenderer r) {
-            Pointer = r;
-        }
+        // public void Init(object pointerRenderer) {
+        //     Pointer = pointerRenderer;
+        // }
     }
 }

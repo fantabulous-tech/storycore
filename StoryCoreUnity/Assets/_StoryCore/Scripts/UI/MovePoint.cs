@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using CoreUtils;
 using StoryCore.Utils;
+using StoryCore.VR;
 using UnityEngine;
-using VRTK;
 
 namespace StoryCore {
     public class MovePoint : MonoBehaviour {
-        [SerializeField] private VRTK_InteractableObject m_InteractableObject;
+        [SerializeField] private VRInteractionAdapter m_InteractionAdapter;
         [SerializeField] private GameObject m_Inactive;
         [SerializeField] private GameObject m_Normal;
         [SerializeField] private GameObject m_Hover;
@@ -42,9 +42,9 @@ namespace StoryCore {
                 return;
             }
 
-            m_InteractableObject.InteractableObjectTouched += OnTouch;
-            m_InteractableObject.InteractableObjectUntouched += OnUntouch;
-            m_InteractableObject.InteractableObjectUsed += OnUse;
+            m_InteractionAdapter.InteractableObjectTouched += OnTouch;
+            m_InteractionAdapter.InteractableObjectUntouched += OnUntouch;
+            m_InteractionAdapter.InteractableObjectUsed += OnUse;
 
             if (m_IsChoice) {
                 m_StoryTeller = Globals.StoryTeller;
@@ -70,11 +70,11 @@ namespace StoryCore {
         }
 
         private void OnTriggerEnter(Collider other) {
-            VRTK_PlayerObject playerObject = other.GetComponent<VRTK_PlayerObject>();
+            Camera headsetCamera = other.GetComponent<Camera>();
 
-            if (playerObject && playerObject.objectType == VRTK_PlayerObject.ObjectTypes.Headset) {
+            if (headsetCamera && headsetCamera == VRDeviceFinder.HeadsetCamera()) {
                 StoryDebug.Log($"Player headset entered MovePoint {name}. Triggering move.", this);
-                OnUse(this, new InteractableObjectEventArgs {interactingObject = other.gameObject});
+                OnUse(this, new VRInteractionEventArgs {interactingObject = other.gameObject});
             }
         }
 
@@ -87,10 +87,10 @@ namespace StoryCore {
                 return;
             }
 
-            if (m_InteractableObject) {
-                m_InteractableObject.InteractableObjectTouched -= OnTouch;
-                m_InteractableObject.InteractableObjectUntouched -= OnUntouch;
-                m_InteractableObject.InteractableObjectUsed -= OnUse;
+            if (m_InteractionAdapter) {
+                m_InteractionAdapter.InteractableObjectTouched -= OnTouch;
+                m_InteractionAdapter.InteractableObjectUntouched -= OnUntouch;
+                m_InteractionAdapter.InteractableObjectUsed -= OnUse;
             }
 
             if (m_IsChoice && m_StoryTeller) {
@@ -123,7 +123,7 @@ namespace StoryCore {
             Globals.CommandRecenter.Raise(name);
         }
 
-        private void OnUse(object sender, InteractableObjectEventArgs e) {
+        private void OnUse(object sender, VRInteractionEventArgs e) {
             if (!m_IsChoice) {
                 VRUtils.Teleport(transform, m_RecenterOnHeadset, m_MatchRotation);
                 Globals.RecenterTarget.Value = gameObject;
@@ -140,12 +140,12 @@ namespace StoryCore {
             }
         }
 
-        private void OnTouch(object sender, InteractableObjectEventArgs e) {
+        private void OnTouch(object sender, VRInteractionEventArgs e) {
             m_Touchers.Add(e.interactingObject);
             UpdateState();
         }
 
-        private void OnUntouch(object sender, InteractableObjectEventArgs e) {
+        private void OnUntouch(object sender, VRInteractionEventArgs e) {
             m_Touchers.Remove(e.interactingObject);
             UpdateState();
         }

@@ -1,16 +1,16 @@
 ﻿using CoreUtils;
 using CoreUtils.GameVariables;
 using StoryCore.Utils;
+using StoryCore.VR;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using VRTK;
 
 namespace StoryCore.UI {
     public class ToggleMenu : MonoBehaviour {
         [SerializeField] private Transform m_Menu;
-        [SerializeField] private VRTK_ControllerEvents m_Controller;
-        [SerializeField] private VRTK_ControllerEvents.ButtonAlias m_Button;
+        [SerializeField] private VRControllerInput m_Controller;
+        [SerializeField] private VRControllerInput.ButtonType m_Button;
         [SerializeField] private Vector3 m_PositionOffset = Vector3.forward*0.5f;
         [SerializeField] private Vector3 m_RotationOffset = new Vector3(0, 180, 0);
         [SerializeField] private Vector3 m_PositionOffsetPC = Vector3.forward;
@@ -24,7 +24,7 @@ namespace StoryCore.UI {
         private bool m_On;
         private Transform m_Hmd;
 
-        private Transform Hmd => UnityUtils.GetOrSet(ref m_Hmd, VRTK_DeviceFinder.HeadsetTransform);
+        private Transform Hmd => UnityUtils.GetOrSet(ref m_Hmd, VRDeviceFinder.HeadsetTransform);
 
         private void Awake() {
             if (!m_ToggleMenuLocator.Value) {

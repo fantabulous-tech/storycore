@@ -1,7 +1,7 @@
 ﻿using CoreUtils;
 using StoryCore.Utils;
+using StoryCore.VR;
 using UnityEngine;
-using VRTK;
 
 namespace StoryCore {
     public class SpawnPoint : MonoBehaviour {
@@ -30,24 +30,22 @@ namespace StoryCore {
                 if (Globals.Exists) {
                     Globals.CommandRecenter.GenericEvent -= OnRecenter;
                 }
-                if (VRTK_SDKManager.instance != null) {
-                    VRTK_SDKManager.instance.LoadedSetupChanged -= OnLoadedSetupChanged;
+                if (XRSetupManager.instance != null) {
+                    XRSetupManager.instance.LoadedSetupChanged -= OnLoadedSetupChanged;
                 }
             }
         }
 
         private void CheckInit() {
-            if (m_Init || !VRTK_SDKManager.instance) {
+            if (m_Init || XRSetupManager.instance == null) {
                 return;
             }
 
-            VRTK_SDKSetup setup = VRTK_SDKManager.GetLoadedSDKSetup();
-
-            if (setup) {
+            if (XRSetupManager.instance.xrOrigin != null) {
                 Teleport();
             }
 
-            VRTK_SDKManager.instance.LoadedSetupChanged += OnLoadedSetupChanged;
+            XRSetupManager.instance.LoadedSetupChanged += OnLoadedSetupChanged;
             m_Init = true;
         }
 
@@ -61,8 +59,8 @@ namespace StoryCore {
             }
         }
 
-        private void OnLoadedSetupChanged(VRTK_SDKManager sender, VRTK_SDKManager.LoadedSetupChangeEventArgs e) {
-            if (e.currentSetup) {
+        private void OnLoadedSetupChanged(object sender, XRSetupChangeEventArgs e) {
+            if (e.newOrigin != null) {
                 Teleport();
             }
         }

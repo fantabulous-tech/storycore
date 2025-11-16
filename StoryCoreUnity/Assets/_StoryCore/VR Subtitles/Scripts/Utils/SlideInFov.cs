@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-using VRTK;
+using StoryCore.VR;
 
 namespace VRSubtitles.Utils {
     public class SlideInFov : MonoBehaviour {
@@ -61,16 +61,18 @@ namespace VRSubtitles.Utils {
         }
 
         private void Start() {
-            m_Player = VRTK_DeviceFinder.HeadsetTransform();
+            m_Player = VRDeviceFinder.HeadsetTransform();
             if (!m_Player) {
-                VRTK_SDKManager.instance.LoadedSetupChanged += OnLoadedSetupChanged;
+                if (XRSetupManager.instance != null) {
+                    XRSetupManager.instance.LoadedSetupChanged += OnLoadedSetupChanged;
+                }
             } else {
                 SnapToTargetPosition();
             }
         }
 
-        private void OnLoadedSetupChanged(VRTK_SDKManager sender, VRTK_SDKManager.LoadedSetupChangeEventArgs e) {
-            m_Player = VRTK_DeviceFinder.HeadsetTransform();
+        private void OnLoadedSetupChanged(object sender, XRSetupChangeEventArgs e) {
+            m_Player = VRDeviceFinder.HeadsetTransform();
             SnapToTargetPosition();
         }
 

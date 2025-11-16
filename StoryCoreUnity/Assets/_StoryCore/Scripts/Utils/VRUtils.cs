@@ -1,13 +1,13 @@
 using UnityEngine;
-using VRTK;
+using StoryCore.VR;
 using System.Collections.Generic;
 using CoreUtils;
 
 namespace StoryCore.Utils {
     public static class VRUtils {
         public static void Teleport(Transform t, bool recenterOnHeadset, bool matchRotation) {
-            Transform playArea = VRTK_DeviceFinder.PlayAreaTransform();
-            Transform hmd = recenterOnHeadset ? VRTK_DeviceFinder.HeadsetTransform() : null;
+            Transform playArea = VRDeviceFinder.PlayAreaTransform();
+            Transform hmd = recenterOnHeadset ? VRDeviceFinder.HeadsetTransform() : null;
             playArea.position = t.position;
             List<Transform> children = playArea.GetChildren();
             bool[] priorState = new bool[children.Count];

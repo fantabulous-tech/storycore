@@ -4,7 +4,7 @@ using CoreUtils.GameVariables;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
-using VRTK;
+using StoryCore.VR;
 
 namespace StoryCore.UI {
     public class Journal : MonoBehaviour {
@@ -29,7 +29,7 @@ namespace StoryCore.UI {
         private JournalState m_JournalState;
         private Transform m_Hmd;
 
-        private Transform Hmd => UnityUtils.GetOrSet(ref m_Hmd, VRTK_DeviceFinder.HeadsetTransform);
+        private Transform Hmd => UnityUtils.GetOrSet(ref m_Hmd, VRDeviceFinder.HeadsetTransform);
 
         private void Awake() {
             m_OpenJournalEvent.GenericEvent += OnOpenJournal;

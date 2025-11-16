@@ -10,7 +10,9 @@ namespace StoryCore {
         private VRTK_PointerCursor m_Cursor;
         private Transform m_Pointer;
 
-        private Transform Pointer => UnityUtils.GetOrSet(ref m_Pointer, () => m_Cursor.Pointer ? m_Cursor.Pointer.transform : null);
+        // TODO: Pointer system deferred - commenting out VRTK_PointerCursor.Pointer property access
+        // private Transform Pointer => UnityUtils.GetOrSet(ref m_Pointer, () => m_Cursor.Pointer ? m_Cursor.Pointer.transform : null);
+        private Transform Pointer => null;
 
         private void Start() {
             m_Cursor = GetComponentInParent<VRTK_PointerCursor>();

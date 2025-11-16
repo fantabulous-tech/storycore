@@ -1,7 +1,7 @@
 ﻿using System;
 using CoreUtils;
+using StoryCore.VR;
 using UnityEngine;
-using VRTK;
 
 namespace StoryCore.Choices {
     public class DistractedTracker : MonoBehaviour {
@@ -15,7 +15,7 @@ namespace StoryCore.Choices {
         private DateTime m_LastDistraction;
         private Camera m_PlayerCamera;
 
-        private Camera PlayerCamera => UnityUtils.GetOrSet(ref m_PlayerCamera, () => VRTK_DeviceFinder.HeadsetCamera()?.GetComponent<Camera>());
+        private Camera PlayerCamera => UnityUtils.GetOrSet(ref m_PlayerCamera, () => VRDeviceFinder.HeadsetCamera()?.GetComponent<Camera>());
 
         private Transform Target => m_StoryTeller.AttentionPoint;
         private bool DistractedChoiceReady => m_DistractedChoice && ChoiceManager.IsValidChoice(m_DistractedChoice);
@@ -34,11 +34,13 @@ namespace StoryCore.Choices {
                 Debug.LogErrorFormat(this, "DistractionChoice is missing object references.");
             }
 
-            VRTK_SDKManager.instance.LoadedSetupChanged += OnSetupChanged;
+            if (XRSetupManager.instance != null) {
+                XRSetupManager.instance.LoadedSetupChanged += OnSetupChanged;
+            }
         }
 
-        private void OnSetupChanged(VRTK_SDKManager sender, VRTK_SDKManager.LoadedSetupChangeEventArgs e) {
-            m_PlayerCamera = VRTK_DeviceFinder.HeadsetCamera()?.GetComponent<Camera>();
+        private void OnSetupChanged(object sender, XRSetupChangeEventArgs e) {
+            m_PlayerCamera = VRDeviceFinder.HeadsetCamera()?.GetComponent<Camera>();
         }
 
         private void Update() {

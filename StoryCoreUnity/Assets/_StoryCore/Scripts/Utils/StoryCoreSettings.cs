@@ -1,6 +1,6 @@
 ﻿using CoreUtils;
 using UnityEngine;
-using VRTK;
+using StoryCore.VR;
 
 namespace StoryCore {
     public class StoryCoreSettings : Singleton<StoryCoreSettings> {
@@ -85,11 +85,11 @@ namespace StoryCore {
 
         #endregion
 
-        [SerializeField] private VRTK_SDKManager m_Manager;
+        [SerializeField] private XRSetupManager m_Manager;
         [SerializeField] private StoryTeller m_StoryTeller;
 
 #if UNITY_EDITOR
-        public VRTK_SDKManager Manager {
+        public XRSetupManager Manager {
             get => m_Manager;
             set => m_Manager = value;
         }
@@ -111,11 +111,13 @@ namespace StoryCore {
             if (!ForceSimulationMode) {
                 return;
             }
-            Manager.forceSimulatorInEditor = true;
+            // Note: XRSetupManager doesn't have forceSimulatorInEditor
+            // This functionality is handled by XR Plugin Management simulator
+            Debug.LogWarning("Force Simulation Mode is deprecated. Use XR Device Simulator instead.");
         }
 
         private void Reset() {
-            Manager = FindObjectOfType<VRTK_SDKManager>();
+            Manager = FindObjectOfType<XRSetupManager>();
             StoryTeller = FindObjectOfType<StoryTeller>();
         }
 #endif

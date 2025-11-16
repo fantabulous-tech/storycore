@@ -1,7 +1,7 @@
 ﻿using CoreUtils;
 using StoryCore.Utils;
 using UnityEngine;
-using VRTK;
+using StoryCore.VR;
 
 namespace StoryCore {
     public class PlayAreaOffset : MonoBehaviour {
@@ -10,8 +10,8 @@ namespace StoryCore {
         private Transform m_ActualHmd;
         private Transform m_ActualPlayArea;
 
-        private Transform ActualHmd => UnityUtils.GetOrSet(ref m_ActualHmd, VRTK_DeviceFinder.HeadsetTransform);
-        private Transform ActualPlayArea => UnityUtils.GetOrSet(ref m_ActualPlayArea, VRTK_DeviceFinder.PlayAreaTransform);
+        private Transform ActualHmd => UnityUtils.GetOrSet(ref m_ActualHmd, VRDeviceFinder.HeadsetTransform);
+        private Transform ActualPlayArea => UnityUtils.GetOrSet(ref m_ActualPlayArea, VRDeviceFinder.PlayAreaTransform);
 
         private void LateUpdate() {
             if (!m_HmdDirectionTarget || !ActualHmd || !ActualPlayArea) {

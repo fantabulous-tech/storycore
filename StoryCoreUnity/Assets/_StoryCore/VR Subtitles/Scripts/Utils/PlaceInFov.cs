@@ -1,7 +1,7 @@
 ﻿using CoreUtils;
 using UnityEngine;
 using UnityEngine.Serialization;
-using VRTK;
+using StoryCore.VR;
 
 namespace VRSubtitles.Utils {
     public class PlaceInFov : MonoBehaviour {
@@ -44,7 +44,7 @@ namespace VRSubtitles.Utils {
         }
 
         private void Update() {
-            Camera headsetCamera = VRTK_DeviceFinder.HeadsetCamera();
+            Camera headsetCamera = VRDeviceFinder.HeadsetCamera();
             Transform headsetTransform = headsetCamera ? headsetCamera.transform : null;
             if (m_Player != headsetTransform) {
                 m_Player = headsetTransform;

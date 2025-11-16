@@ -2,19 +2,19 @@ using CoreUtils;
 using IngameDebugConsole;
 using StoryCore.Utils;
 using UnityEngine;
-using VRTK;
+using StoryCore.VR;
 
 namespace StoryCore.Commands {
     public class HeadsetFade : Singleton<HeadsetFade> {
         [SerializeField] private float m_Duration = 1;
 
-        private VRTK_HeadsetFade m_Fader;
+        private VRHeadsetFade m_Fader;
 
-        private VRTK_HeadsetFade Fader => UnityUtils.GetOrSet(ref m_Fader, this.GetOrAddComponent<VRTK_HeadsetFade>);
+        private VRHeadsetFade Fader => UnityUtils.GetOrSet(ref m_Fader, this.GetOrAddComponent<VRHeadsetFade>);
         public static float Duration => Exists ? Instance.m_Duration : 0;
 
         private void Start() {
-            m_Fader = this.GetOrAddComponent<VRTK_HeadsetFade>();
+            m_Fader = this.GetOrAddComponent<VRHeadsetFade>();
             FadeIn();
         }
 
@@ -33,8 +33,8 @@ namespace StoryCore.Commands {
                 return DelaySequence.Empty;
             }
 
-            Instance.Fader.Fade(Color.black, Instance.m_Duration);
-            return Delay.Until(() => !Exists || Instance && Instance.Fader && Instance.Fader.IsFaded() && !Instance.Fader.IsTransitioning(), Instance);
+            VRHeadsetFade.Fade(Color.black, Instance.m_Duration);
+            return Delay.Until(() => !Exists || Instance && VRHeadsetFade.IsFaded(), Instance);
         }
 
         public static DelaySequence FadeIn() {
@@ -43,8 +43,8 @@ namespace StoryCore.Commands {
                 return DelaySequence.Empty;
             }
 
-            Instance.Fader.Unfade(Instance.m_Duration);
-            return Delay.Until(() => Instance && !Instance.Fader.IsFaded(), Instance);
+            VRHeadsetFade.Fade(Color.clear, Instance.m_Duration);
+            return Delay.Until(() => Instance && !VRHeadsetFade.IsFaded(), Instance);
         }
     }
 }

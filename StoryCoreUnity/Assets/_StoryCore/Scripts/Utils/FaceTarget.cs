@@ -1,6 +1,6 @@
 using CoreUtils;
 using UnityEngine;
-using VRTK;
+using StoryCore.VR;
 
 namespace StoryCore.Utils {
     public class FaceTarget : MonoBehaviour {
@@ -15,16 +15,16 @@ namespace StoryCore.Utils {
 
         private void Start() {
             if (!m_Target) {
-                m_Target = VRTK_DeviceFinder.HeadsetTransform();
-                if (VRTK_SDKManager.instance != null) {
-                    VRTK_SDKManager.instance.LoadedSetupChanged += OnSetupChange;
+                m_Target = VRDeviceFinder.HeadsetTransform();
+                if (XRSetupManager.instance != null) {
+                    XRSetupManager.instance.LoadedSetupChanged += OnSetupChange;
                 }
             }
         }
 
-        private void OnSetupChange(VRTK_SDKManager sender, VRTK_SDKManager.LoadedSetupChangeEventArgs e) {
-            if (e.currentSetup != null && e.currentSetup.actualHeadset != null) {
-                m_Target = e.currentSetup.actualHeadset.transform;
+        private void OnSetupChange(object sender, XRSetupChangeEventArgs e) {
+            if (e.newOrigin != null && e.newOrigin.Camera != null) {
+                m_Target = e.newOrigin.Camera.transform;
             }
         }
 

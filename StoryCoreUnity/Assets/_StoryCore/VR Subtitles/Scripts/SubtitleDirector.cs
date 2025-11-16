@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using CoreUtils;
 using StoryCore.Utils;
+using StoryCore.VR;
 using UnityEngine;
 using VRSubtitles.Utils;
-using VRTK;
 
 namespace VRSubtitles {
     public class SubtitleDirector : Singleton<SubtitleDirector> {
@@ -26,10 +26,13 @@ namespace VRSubtitles {
             m_PlaceInFov = this.GetOrAddComponent<PlaceInFov>();
             m_PlaceInFov.Distance = m_Config.DistanceFromCamera;
             m_PlaceInFov.SmoothTime = m_Config.SmoothTime;
-            VRTK_SDKManager.instance.LoadedSetupChanged += OnSetupChanged;
+
+            if (XRSetupManager.instance != null) {
+                XRSetupManager.instance.LoadedSetupChanged += OnSetupChanged;
+            }
         }
 
-        private void OnSetupChanged(VRTK_SDKManager sender, VRTK_SDKManager.LoadedSetupChangeEventArgs e) {
+        private void OnSetupChanged(object sender, XRSetupChangeEventArgs e) {
             CheckForPlayer();
         }
 
@@ -42,7 +45,7 @@ namespace VRSubtitles {
         }
 
         private void CheckForPlayer() {
-            m_Player = VRTK_DeviceFinder.HeadsetTransform();
+            m_Player = VRDeviceFinder.HeadsetTransform();
         }
 
         private void EvaluateQueue() {

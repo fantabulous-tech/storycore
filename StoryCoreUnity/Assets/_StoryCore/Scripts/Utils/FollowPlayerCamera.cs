@@ -1,5 +1,5 @@
 using UnityEngine;
-using VRTK;
+using StoryCore.VR;
 
 namespace StoryCore {
     public class FollowPlayerCamera : MonoBehaviour {
@@ -7,7 +7,7 @@ namespace StoryCore {
 
         private void LateUpdate() {
             if (m_Target == null || !m_Target.gameObject.activeInHierarchy) {
-                m_Target = VRTK_DeviceFinder.HeadsetTransform();
+                m_Target = VRDeviceFinder.HeadsetTransform();
             }
             if (m_Target == null) {
                 return;
