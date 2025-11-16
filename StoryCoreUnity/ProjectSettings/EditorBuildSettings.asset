@@ -23,3 +23,6 @@ EditorBuildSettings:
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 3002360d1a4b72045a04bb3f28284ffb,
       type: 2}
+    com.unity.input.settings: {fileID: 11400000, guid: 15708461064ad544085650ec87accdb1,
+      type: 2}
+  m_UseUCBPForAssetBundles: 0
