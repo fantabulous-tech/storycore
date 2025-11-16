@@ -17,7 +17,7 @@ namespace StoryCore {
         [SerializeField] private StoryTeller m_StoryTeller;
         [SerializeField] private GameVariableBool m_IsJournalOpen;
         [SerializeField, AutoFillAsset] private VOBucket m_VO;
-        [SerializeField, AutoFillAsset] private TextReplacementConfig m_TextReplacementConfig; 
+        [SerializeField, AutoFillAsset] private TextReplacementConfig m_TextReplacementConfig;
 
         public static CommandHandler CommandRecenter => Exists ? Instance.m_CommandRecenter : null;
         public static GameVariableGameObject RecenterTarget => Exists ? Instance.m_RecenterTarget : null;
@@ -35,8 +35,7 @@ namespace StoryCore {
         }
 
         private static void UpdateCamera() {
-            Transform camTransform = VRTK_DeviceFinder.HeadsetCamera();
-            Camera cam = camTransform ? camTransform.GetComponent<Camera>() : null;
+            Camera cam = VRTK_DeviceFinder.HeadsetCamera();
 
             if (cam) {
                 UnityUtils.SetUtilCamera(cam);

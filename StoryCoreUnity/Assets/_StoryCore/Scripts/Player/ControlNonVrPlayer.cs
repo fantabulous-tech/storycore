@@ -8,17 +8,17 @@ namespace StoryCore {
         [SerializeField] private float m_SpawnPointForwardBackBound = 1;
         [SerializeField] private float m_SpawnPointUpperBound = 0.5f;
         [SerializeField] private float m_SpawnPointLowerBound = -1;
-        
+
         private void LateUpdate() {
             //Control override to keep near spawnpoint
 
             Transform t = transform;
             Vector3 pos = t.localPosition;
 
-            if (m_InputSimulator.KeyPressedUp && pos.y < m_SpawnPointUpperBound) {
+            if (m_InputSimulator.KeyPressedUp(KeyCode.Space) && pos.y < m_SpawnPointUpperBound) {
                 t.Translate(Time.unscaledDeltaTime*m_InputSimulator.playerMoveMultiplier*Vector3.up);
             }
-            if (m_InputSimulator.KeyPressedDown && pos.y > m_SpawnPointLowerBound) {
+            if (m_InputSimulator.KeyPressedDown(KeyCode.C) && pos.y > m_SpawnPointLowerBound) {
                 t.Translate(Time.unscaledDeltaTime*m_InputSimulator.playerMoveMultiplier*Vector3.down);
             }
 
@@ -27,16 +27,16 @@ namespace StoryCore {
             Vector3 right = parent.InverseTransformDirection(t.right);
             Vector3 forward = parent.InverseTransformDirection(t.forward);
 
-            if (m_InputSimulator.KeyPressedForward) {
+            if (m_InputSimulator.KeyPressedForward()) {
                 pos += Time.unscaledDeltaTime*m_InputSimulator.playerMoveMultiplier*forward;
             }
-            if (m_InputSimulator.KeyPressedBackward) {
+            if (m_InputSimulator.KeyPressedBackward()) {
                 pos += Time.unscaledDeltaTime*m_InputSimulator.playerMoveMultiplier*-forward;
             }
-            if (m_InputSimulator.KeyPressedLeft) {
+            if (m_InputSimulator.KeyPressedLeft()) {
                 pos += Time.unscaledDeltaTime*m_InputSimulator.playerMoveMultiplier*-right;
             }
-            if (m_InputSimulator.KeyPressedRight) {
+            if (m_InputSimulator.KeyPressedRight()) {
                 pos += Time.unscaledDeltaTime*m_InputSimulator.playerMoveMultiplier*right;
             }
 

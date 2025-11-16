@@ -38,15 +38,16 @@ namespace VRSubtitles.Utils {
             private get => m_SmoothTime;
             set => m_SmoothTime = value;
         }
-        
+
         public Transform Roost {
             set => m_Roost = value;
         }
 
         private void Update() {
-            Transform headsetCamera = VRTK_DeviceFinder.HeadsetCamera();
-            if (m_Player != headsetCamera) {
-                m_Player = headsetCamera;
+            Camera headsetCamera = VRTK_DeviceFinder.HeadsetCamera();
+            Transform headsetTransform = headsetCamera ? headsetCamera.transform : null;
+            if (m_Player != headsetTransform) {
+                m_Player = headsetTransform;
 
                 if (m_Player) {
                     SnapToPlace();
