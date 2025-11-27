@@ -42,6 +42,16 @@ namespace StoryCore {
                 return;
             }
 
+            // Auto-find VRInteractionAdapter if not assigned (migration compatibility)
+            if (m_InteractionAdapter == null) {
+                m_InteractionAdapter = GetComponent<VRInteractionAdapter>();
+            }
+
+            if (m_InteractionAdapter == null) {
+                Debug.LogWarning($"MovePoint '{name}': No VRInteractionAdapter found. Add VRInteractionAdapter component (requires XRSimpleInteractable or XRGrabInteractable).", this);
+                return;
+            }
+
             m_InteractionAdapter.InteractableObjectTouched += OnTouch;
             m_InteractionAdapter.InteractableObjectUntouched += OnUntouch;
             m_InteractionAdapter.InteractableObjectUsed += OnUse;
@@ -156,6 +166,7 @@ namespace StoryCore {
 
         private void UpdateState() {
             if (m_IsChoice) {
+                if (m_StoryTeller == null) return;
                 m_MoveChoice = m_StoryTeller.CurrentChoices.FirstOrDefault(MyChoice);
 
                 if (m_MoveChoice == null) {
@@ -179,7 +190,7 @@ namespace StoryCore {
                 m_Touchers.Clear();
             }
 
-            bool wasActive = m_Collision.enabled;
+            bool wasActive = m_Collision != null && m_Collision.enabled;
 
             if (!wasActive && IsActive) {
                 Activate?.Invoke();
@@ -187,7 +198,9 @@ namespace StoryCore {
                 Deactivate?.Invoke();
             }
 
-            m_Collision.enabled = IsActive;
+            if (m_Collision != null) {
+                m_Collision.enabled = IsActive;
+            }
 
 
             switch (m_MoveState) {

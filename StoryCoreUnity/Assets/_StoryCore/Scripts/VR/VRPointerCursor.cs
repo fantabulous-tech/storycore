@@ -1,16 +1,22 @@
-﻿using UnityEngine;
+using UnityEngine;
 
-namespace VRTK {
+namespace StoryCore.VR
+{
     /// <summary>
-    /// Custom pointer cursor component (not a VRTK stub)
-    /// Note: Pointer renderer integration deferred to Phase 4 (non-critical)
+    /// Pointer cursor component for VR pointer visualization
+    /// Migrated from VRTK_PointerCursor to Unity XR
+    /// Note: Pointer renderer integration deferred (non-critical)
     /// </summary>
-    public class VRTK_PointerCursor : MonoBehaviour {
+    public class VRPointerCursor : MonoBehaviour
+    {
         [SerializeField] private GameObject m_FacingObject;
 
-        public Quaternion Facing {
-            get {
-                if (!m_FacingObject) {
+        public Quaternion Facing
+        {
+            get
+            {
+                if (!m_FacingObject)
+                {
                     m_FacingObject = gameObject;
                 }
                 return m_FacingObject.transform.rotation;
@@ -25,3 +31,4 @@ namespace VRTK {
         // }
     }
 }
+

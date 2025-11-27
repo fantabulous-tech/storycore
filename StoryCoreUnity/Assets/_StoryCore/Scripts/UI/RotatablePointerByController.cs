@@ -1,21 +1,21 @@
 ﻿using CoreUtils;
 using StoryCore.Utils;
+using StoryCore.VR;
 using UnityEngine;
-using VRTK;
 
 namespace StoryCore {
     public class RotatablePointerByController : MonoBehaviour {
         [SerializeField] private float m_Magnification = 2;
 
-        private VRTK_PointerCursor m_Cursor;
+        private VRPointerCursor m_Cursor;
         private Transform m_Pointer;
 
-        // TODO: Pointer system deferred - commenting out VRTK_PointerCursor.Pointer property access
+        // TODO: Pointer system deferred - pointer transform access not yet implemented
         // private Transform Pointer => UnityUtils.GetOrSet(ref m_Pointer, () => m_Cursor.Pointer ? m_Cursor.Pointer.transform : null);
         private Transform Pointer => null;
 
         private void Start() {
-            m_Cursor = GetComponentInParent<VRTK_PointerCursor>();
+            m_Cursor = GetComponentInParent<VRPointerCursor>();
         }
 
         private void Update() {
