@@ -8,7 +8,7 @@ namespace StoryCore.VR
     /// Adapter to provide VRTK-compatible interaction events for Unity XR Interaction Toolkit
     /// This allows existing VRTK-based code to work with minimal changes
     /// </summary>
-    [RequireComponent(typeof(XRBaseInteractable))]
+    [RequireComponent(typeof(UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable))]
     public class VRInteractionAdapter : MonoBehaviour
     {
         // VRTK-compatible events
@@ -19,11 +19,11 @@ namespace StoryCore.VR
         public event EventHandler<VRInteractionEventArgs> InteractableObjectGrabbed;
         public event EventHandler<VRInteractionEventArgs> InteractableObjectUngrabbed;
 
-        private XRBaseInteractable m_Interactable;
+        private UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable m_Interactable;
 
         private void Awake()
         {
-            m_Interactable = GetComponent<XRBaseInteractable>();
+            m_Interactable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable>();
 
             if (m_Interactable == null)
             {
@@ -59,7 +59,7 @@ namespace StoryCore.VR
             // Fire both events for VRTK compatibility
             InteractableObjectUsed?.Invoke(this, eventArgs);
 
-            if (m_Interactable is XRGrabInteractable)
+            if (m_Interactable is UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable)
             {
                 InteractableObjectGrabbed?.Invoke(this, eventArgs);
             }
@@ -70,13 +70,13 @@ namespace StoryCore.VR
             var eventArgs = CreateEventArgs(args.interactorObject);
             InteractableObjectUnused?.Invoke(this, eventArgs);
 
-            if (m_Interactable is XRGrabInteractable)
+            if (m_Interactable is UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable)
             {
                 InteractableObjectUngrabbed?.Invoke(this, eventArgs);
             }
         }
 
-        private VRInteractionEventArgs CreateEventArgs(IXRInteractor interactor)
+        private VRInteractionEventArgs CreateEventArgs(UnityEngine.XR.Interaction.Toolkit.Interactors.IXRInteractor interactor)
         {
             MonoBehaviour interactorMono = interactor as MonoBehaviour;
 

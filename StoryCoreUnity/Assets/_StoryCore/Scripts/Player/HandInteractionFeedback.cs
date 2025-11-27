@@ -7,7 +7,7 @@ namespace StoryCore.PoseTracking {
         [SerializeField] private Renderer m_Render;
         [SerializeField, Range(0, 1)] private float m_BrightenPercent = 0.2f;
 
-        private XRDirectInteractor m_Interactor;
+        private UnityEngine.XR.Interaction.Toolkit.Interactors.XRDirectInteractor m_Interactor;
         private VRControllerInput m_ControllerInput;
 
         private Color m_BaseColor;
@@ -39,7 +39,7 @@ namespace StoryCore.PoseTracking {
 
             CalculateColors();
 
-            m_Interactor = GetComponentInParent<XRDirectInteractor>();
+            m_Interactor = GetComponentInParent<UnityEngine.XR.Interaction.Toolkit.Interactors.XRDirectInteractor>();
             m_ControllerInput = GetComponentInParent<VRControllerInput>();
 
             if (m_Interactor != null) {
