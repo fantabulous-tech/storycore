@@ -1,239 +1,246 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using CoreUtils;
-using StoryCore.Utils;
-using StoryCore.VR;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 
-namespace StoryCore {
-    public class MovePoint : MonoBehaviour {
-        [SerializeField] private VRInteractionAdapter m_InteractionAdapter;
-        [SerializeField] private GameObject m_Inactive;
-        [SerializeField] private GameObject m_Normal;
-        [SerializeField] private GameObject m_Hover;
-        [SerializeField] private GameObject m_Label;
-        [SerializeField] private Collider m_Collision;
+namespace StoryCore
+{
+    /// <summary>
+    /// A teleport destination that integrates with the StoryCore choice system.
+    /// Extends XRI's TeleportationAnchor for native XR support.
+    /// </summary>
+    public class MovePoint : TeleportationAnchor
+    {
+        [Header("Story Integration")]
         [SerializeField] private bool m_IsChoice = true;
         [SerializeField] private bool m_AlwaysHover;
         [SerializeField] private bool m_RecenterOnHeadset = true;
         [SerializeField] private bool m_MatchRotation = true;
 
+        [Header("Visuals")]
+        [SerializeField] private GameObject m_Inactive;
+        [SerializeField] private GameObject m_Normal;
+        [SerializeField] private GameObject m_Hover;
+        [SerializeField] private GameObject m_Label;
+        
+        [Header("Legacy (auto-migrated)")]
+        [SerializeField] private Collider m_Collision;
+
         private StoryTeller m_StoryTeller;
         private string m_MoveName;
-        private readonly List<GameObject> m_Touchers = new List<GameObject>();
         private StoryChoice m_MoveChoice;
         private MoveStates m_MoveState;
+        private bool m_IsHovered;
 
-        private bool IsActive => m_MoveState != MoveStates.Inactive;
-
-        public enum MoveStates {
-            Inactive,
-            Normal,
-            Hover
-        }
+        public enum MoveStates { Inactive, Normal, Hover }
 
         public event Action Activate;
         public event Action Deactivate;
         public event Action<MoveStates> StateChange;
 
-        private void Start() {
-            if (!Globals.Exists) {
-                return;
+        protected override void Awake()
+        {
+            // Migrate legacy m_Collision to XRI's colliders list
+            if (m_Collision != null && (colliders == null || colliders.Count == 0))
+            {
+                colliders.Add(m_Collision);
             }
-
-            // Auto-find VRInteractionAdapter if not assigned (migration compatibility)
-            if (m_InteractionAdapter == null) {
-                m_InteractionAdapter = GetComponent<VRInteractionAdapter>();
+            
+            // Set up XRI match orientation based on legacy settings
+            if (m_MatchRotation)
+            {
+                matchOrientation = MatchOrientation.TargetUpAndForward;
             }
-
-            if (m_InteractionAdapter == null) {
-                Debug.LogWarning($"MovePoint '{name}': No VRInteractionAdapter found. Add VRInteractionAdapter component (requires XRSimpleInteractable or XRGrabInteractable).", this);
-                return;
+            else
+            {
+                matchOrientation = MatchOrientation.None;
             }
+            
+            base.Awake();
+            
+            // Parse move name from GameObject name (e.g., "MovePoint:kitchen" -> "kitchen")
+            m_MoveName = name.Split(':').ElementAtOrDefault(1);
+        }
 
-            m_InteractionAdapter.InteractableObjectTouched += OnTouch;
-            m_InteractionAdapter.InteractableObjectUntouched += OnUntouch;
-            m_InteractionAdapter.InteractableObjectUsed += OnUse;
+        protected override void OnEnable()
+        {
+            base.OnEnable();
 
-            if (m_IsChoice) {
+            if (m_IsChoice && Globals.Exists)
+            {
                 m_StoryTeller = Globals.StoryTeller;
                 m_StoryTeller.OnChoicesReady += UpdateState;
                 m_StoryTeller.OnChoosing += OnChoosing;
                 m_StoryTeller.OnChosen += UpdateState;
-                m_MoveName = name.Split(':').ElementAtOrDefault(1);
             }
 
-            if (Globals.CommandRecenter != null) {
+            if (Globals.Exists && Globals.CommandRecenter != null)
+            {
                 Globals.CommandRecenter.GenericEvent += OnRecenter;
             }
 
-            if (Globals.RecenterTarget != null) {
-                Globals.RecenterTarget.Changed += OnRecenterTargetChanged;
-            }
-
             UpdateState();
         }
 
-        private void OnRecenterTargetChanged(GameObject obj) {
-            UpdateState();
-        }
+        protected override void OnDisable()
+        {
+            base.OnDisable();
 
-        private void OnTriggerEnter(Collider other) {
-            Camera headsetCamera = other.GetComponent<Camera>();
-
-            if (headsetCamera && headsetCamera == VRDeviceFinder.HeadsetCamera()) {
-                StoryDebug.Log($"Player headset entered MovePoint {name}. Triggering move.", this);
-                OnUse(this, new VRInteractionEventArgs {interactingObject = other.gameObject});
-            }
-        }
-
-        private void OnDestroy() {
-            if (!Globals.Exists) {
-                return;
-            }
-
-            if (AppTracker.IsQuitting) {
-                return;
-            }
-
-            if (m_InteractionAdapter) {
-                m_InteractionAdapter.InteractableObjectTouched -= OnTouch;
-                m_InteractionAdapter.InteractableObjectUntouched -= OnUntouch;
-                m_InteractionAdapter.InteractableObjectUsed -= OnUse;
-            }
-
-            if (m_IsChoice && m_StoryTeller) {
+            if (m_IsChoice && m_StoryTeller != null)
+            {
                 m_StoryTeller.OnChoicesReady -= UpdateState;
                 m_StoryTeller.OnChoosing -= OnChoosing;
                 m_StoryTeller.OnChosen -= UpdateState;
             }
 
-            if (Globals.CommandRecenter != null) {
+            if (Globals.Exists && Globals.CommandRecenter != null)
+            {
                 Globals.CommandRecenter.GenericEvent -= OnRecenter;
             }
+        }
 
-            if (Globals.RecenterTarget != null) {
-                Globals.RecenterTarget.Changed -= OnRecenterTargetChanged;
-            }
-
-            m_Touchers.Clear();
+        protected override void OnHoverEntered(HoverEnterEventArgs args)
+        {
+            base.OnHoverEntered(args);
+            m_IsHovered = true;
             UpdateState();
         }
 
-        private void OnChoosing(StoryChoice choice) {
-            if (MyChoice(choice)) {
-                Move();
-            }
+        protected override void OnHoverExited(HoverExitEventArgs args)
+        {
+            base.OnHoverExited(args);
+            m_IsHovered = false;
             UpdateState();
         }
 
-        private void Move() {
-            Globals.RecenterTarget.Value = gameObject;
-            Globals.CommandRecenter.Raise(name);
-        }
-
-        private void OnUse(object sender, VRInteractionEventArgs e) {
-            if (!m_IsChoice) {
-                VRUtils.Teleport(transform, m_RecenterOnHeadset, m_MatchRotation);
-                Globals.RecenterTarget.Value = gameObject;
-            } else if (m_MoveChoice != null) {
+        protected override void OnSelectEntered(SelectEnterEventArgs args)
+        {
+            // For story choices, trigger the choice instead of teleporting directly
+            if (m_IsChoice && m_MoveChoice != null)
+            {
                 m_MoveChoice.Choose();
-            } else {
-                Debug.LogWarningFormat(this, "No move choice found, but we are somehow trying to move to " + name);
+                // Don't call base - the story system will handle the teleport via OnChoosing
+            }
+            else if (!m_IsChoice)
+            {
+                // Non-story teleport - let XRI handle it
+                base.OnSelectEntered(args);
+                if (Globals.Exists && Globals.RecenterTarget != null)
+                {
+                    Globals.RecenterTarget.Value = gameObject;
+                }
             }
         }
 
-        private void OnRecenter() {
-            if (Globals.RecenterTarget.Value == gameObject) {
-                VRUtils.Teleport(transform, m_RecenterOnHeadset, m_MatchRotation);
+        private void OnChoosing(StoryChoice choice)
+        {
+            if (MyChoice(choice))
+            {
+                // Story chose this move point - teleport now
+                TeleportToThis();
             }
-        }
-
-        private void OnTouch(object sender, VRInteractionEventArgs e) {
-            m_Touchers.Add(e.interactingObject);
             UpdateState();
         }
 
-        private void OnUntouch(object sender, VRInteractionEventArgs e) {
-            m_Touchers.Remove(e.interactingObject);
-            UpdateState();
+        private void OnRecenter()
+        {
+            if (Globals.RecenterTarget != null && Globals.RecenterTarget.Value == gameObject)
+            {
+                TeleportToThis();
+            }
         }
 
-        private bool MyChoice(StoryChoice choice) {
-            return choice.IsValidChoice("move") && (m_MoveName.IsNullOrEmpty() || choice.Key.Contains(m_MoveName, StringComparison.OrdinalIgnoreCase));
+        private void TeleportToThis()
+        {
+            if (Globals.Exists && Globals.RecenterTarget != null)
+            {
+                Globals.RecenterTarget.Value = gameObject;
+            }
+            
+            // Use XRI's teleportation system
+            var request = new TeleportRequest
+            {
+                destinationPosition = transform.position,
+                destinationRotation = transform.rotation,
+                matchOrientation = matchOrientation
+            };
+            
+            teleportationProvider?.QueueTeleportRequest(request);
         }
 
-        private void UpdateState() {
-            if (m_IsChoice) {
-                if (m_StoryTeller == null) return;
-                m_MoveChoice = m_StoryTeller.CurrentChoices.FirstOrDefault(MyChoice);
+        private bool MyChoice(StoryChoice choice)
+        {
+            return choice.IsValidChoice("move") && 
+                   (m_MoveName.IsNullOrEmpty() || choice.Key.Contains(m_MoveName, StringComparison.OrdinalIgnoreCase));
+        }
 
-                if (m_MoveChoice == null) {
+        private void UpdateState()
+        {
+            MoveStates previousState = m_MoveState;
+
+            if (m_IsChoice)
+            {
+                if (m_StoryTeller == null)
+                {
                     m_MoveState = MoveStates.Inactive;
-                } else if (m_Touchers.Count == 0 && !m_AlwaysHover) {
-                    m_MoveState = MoveStates.Normal;
-                } else {
-                    m_MoveState = MoveStates.Hover;
                 }
-            } else {
-                if (Globals.RecenterTarget.Value == gameObject) {
-                    m_MoveState = MoveStates.Inactive;
-                } else if (m_Touchers.Count == 0) {
-                    m_MoveState = MoveStates.Normal;
-                } else {
-                    m_MoveState = MoveStates.Hover;
+                else
+                {
+                    m_MoveChoice = m_StoryTeller.CurrentChoices.FirstOrDefault(MyChoice);
+
+                    if (m_MoveChoice == null)
+                        m_MoveState = MoveStates.Inactive;
+                    else if (!m_IsHovered && !m_AlwaysHover)
+                        m_MoveState = MoveStates.Normal;
+                    else
+                        m_MoveState = MoveStates.Hover;
                 }
             }
-
-            if (!IsActive) {
-                m_Touchers.Clear();
+            else
+            {
+                bool isCurrentTarget = Globals.Exists && Globals.RecenterTarget?.Value == gameObject;
+                
+                if (isCurrentTarget)
+                    m_MoveState = MoveStates.Inactive;
+                else if (!m_IsHovered)
+                    m_MoveState = MoveStates.Normal;
+                else
+                    m_MoveState = MoveStates.Hover;
             }
 
-            bool wasActive = m_Collision != null && m_Collision.enabled;
-
-            if (!wasActive && IsActive) {
+            // Fire events on state change
+            if (previousState == MoveStates.Inactive && m_MoveState != MoveStates.Inactive)
                 Activate?.Invoke();
-            } else if (wasActive && !IsActive) {
+            else if (previousState != MoveStates.Inactive && m_MoveState == MoveStates.Inactive)
                 Deactivate?.Invoke();
+
+            // Update colliders (XRI uses these for interaction)
+            bool shouldBeActive = m_MoveState != MoveStates.Inactive;
+            if (colliders != null && colliders.Count > 0)
+            {
+                foreach (var col in colliders)
+                    if (col != null) col.enabled = shouldBeActive;
+            }
+            // Also handle legacy m_Collision if not in colliders list
+            if (m_Collision != null && (colliders == null || !colliders.Contains(m_Collision)))
+            {
+                m_Collision.enabled = shouldBeActive;
             }
 
-            if (m_Collision != null) {
-                m_Collision.enabled = IsActive;
-            }
-
-
-            switch (m_MoveState) {
-                case MoveStates.Inactive:
-                    SetActive(m_Normal, false);
-                    SetActive(m_Hover, false);
-                    SetActive(m_Label, false);
-                    SetActive(m_Inactive, true);
-                    break;
-                case MoveStates.Normal:
-                    SetActive(m_Inactive, false);
-                    SetActive(m_Hover, false);
-                    SetActive(m_Label, false);
-                    SetActive(m_Normal, true);
-                    break;
-                case MoveStates.Hover:
-                    SetActive(m_Inactive, false);
-                    SetActive(m_Normal, false);
-                    SetActive(m_Hover, true);
-                    SetActive(m_Label, true);
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException();
-            }
+            // Update visuals
+            SetActive(m_Inactive, m_MoveState == MoveStates.Inactive);
+            SetActive(m_Normal, m_MoveState == MoveStates.Normal);
+            SetActive(m_Hover, m_MoveState == MoveStates.Hover);
+            SetActive(m_Label, m_MoveState == MoveStates.Hover);
 
             StateChange?.Invoke(m_MoveState);
-            // StoryDebug.Log($"Move point {name} updated state to {m_MoveState}");
         }
 
-        private void SetActive(GameObject obj, bool state) {
-            if (obj) {
-                obj.SetActive(state);
-            }
+        private void SetActive(GameObject obj, bool state)
+        {
+            if (obj != null) obj.SetActive(state);
         }
     }
 }

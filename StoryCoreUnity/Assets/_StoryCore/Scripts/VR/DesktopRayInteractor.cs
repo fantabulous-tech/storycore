@@ -8,13 +8,19 @@ namespace StoryCore.VR
 {
     /// <summary>
     /// Desktop ray interactor that uses mouse click instead of VR controller input.
-    /// Attach to a hand/pointer object that follows the camera.
-    /// Works with existing XR Interactables and VRInteractionAdapter.
+    /// Automatically follows the main camera's rotation for aiming.
+    /// Works with existing XR Interactables and TeleportationAnchors.
     /// </summary>
     public class DesktopRayInteractor : XRRayInteractor
     {
         [Header("Desktop Input")]
         [SerializeField] private MouseButton m_SelectButton = MouseButton.Left;
+        
+        [Header("Camera Following")]
+        [Tooltip("If true, this interactor's rotation will follow the main camera. Disable if DesktopPlayerController is managing the hand transform.")]
+        [SerializeField] private bool m_FollowCamera = false;
+        [Tooltip("Offset from camera position (e.g., to simulate hand position)")]
+        [SerializeField] private Vector3 m_PositionOffset = new Vector3(0.3f, -0.2f, 0.3f);
         
         public enum MouseButton
         {
@@ -25,6 +31,8 @@ namespace StoryCore.VR
 
         private bool m_WasSelectPressed;
         private bool m_IsSelectPressed;
+        private Transform m_CameraTransform;
+        private UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInputInteractor m_DisabledController;
 
         protected override void Awake()
         {
@@ -32,6 +40,29 @@ namespace StoryCore.VR
             
             // Disable XR input - we'll handle input ourselves
             selectInput.inputSourceMode = XRInputButtonReader.InputSourceMode.Unused;
+            
+            // Find the main camera
+            m_CameraTransform = Camera.main?.transform;
+            
+            // Disable any XR controller component that might override our rotation
+            var controller = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.XRBaseInputInteractor>();
+            if (controller != null && controller != this)
+            {
+                controller.enabled = false;
+                m_DisabledController = controller;
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (m_FollowCamera && m_CameraTransform != null)
+            {
+                // Match camera rotation for aiming
+                transform.rotation = m_CameraTransform.rotation;
+                
+                // Position relative to camera (simulates hand position)
+                transform.position = m_CameraTransform.TransformPoint(m_PositionOffset);
+            }
         }
 
         public override void PreprocessInteractor(XRInteractionUpdateOrder.UpdatePhase updatePhase)
@@ -88,6 +119,15 @@ namespace StoryCore.VR
         /// Detect when select was just released this frame.
         /// </summary>
         protected bool selectReleasedThisFrame => !m_IsSelectPressed && m_WasSelectPressed;
+
+        private void OnDisable()
+        {
+            // Re-enable any controller we disabled
+            if (m_DisabledController != null)
+            {
+                m_DisabledController.enabled = true;
+            }
+        }
     }
 }
 

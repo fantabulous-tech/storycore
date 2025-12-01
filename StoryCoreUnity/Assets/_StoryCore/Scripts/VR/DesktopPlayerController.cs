@@ -23,8 +23,10 @@ namespace StoryCore.VR
         
         [Header("References")]
         [SerializeField] private Transform m_CameraTransform;
-        [Tooltip("Optional: Hand/pointer that should follow camera direction")]
+        [Tooltip("Optional: Hand/pointer (with DesktopRayInteractor) that should follow camera direction")]
         [SerializeField] private Transform m_HandTransform;
+        [Tooltip("Offset from camera for hand position")]
+        [SerializeField] private Vector3 m_HandOffset = new Vector3(0.3f, -0.2f, 0.5f);
         
         [Header("Cursor")]
         [SerializeField] private bool m_LockCursor = true;
@@ -65,6 +67,17 @@ namespace StoryCore.VR
             if (m_DisabledPoseDriver != null)
             {
                 m_DisabledPoseDriver.enabled = false;
+            }
+            
+            // Auto-find hand transform if not assigned (look for DesktopRayInteractor)
+            if (m_HandTransform == null)
+            {
+                var rayInteractor = GetComponentInChildren<DesktopRayInteractor>();
+                if (rayInteractor != null)
+                {
+                    m_HandTransform = rayInteractor.transform;
+                    Debug.Log($"DesktopPlayerController: Auto-found hand transform: {m_HandTransform.name}", this);
+                }
             }
             
             if (m_LockCursor)
@@ -199,8 +212,11 @@ namespace StoryCore.VR
 
         private void UpdateHandPosition()
         {
-            if (m_HandTransform != null)
+            if (m_HandTransform != null && m_CameraTransform != null)
             {
+                // Position hand relative to camera
+                m_HandTransform.position = m_CameraTransform.TransformPoint(m_HandOffset);
+                // Match camera rotation for aiming
                 m_HandTransform.rotation = m_CameraTransform.rotation;
             }
         }
