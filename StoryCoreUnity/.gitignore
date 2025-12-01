@@ -21,6 +21,9 @@ bld/
 Ignore/
 Ignore.meta
 
+# MacOS
+.DS_Store
+
 # Visual Studio 2017 cache/options directory
 .vs/
 
