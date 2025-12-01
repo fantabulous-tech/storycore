@@ -13,6 +13,12 @@
     ~ test_counter--
     /log Counter is now {test_counter}.
     -> start
++ [Yes] 
+    /log Yes registered.
+    -> start
++ [No]
+    /log No registered.
+    -> start
 
 - (enter)
 
