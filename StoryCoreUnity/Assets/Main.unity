@@ -3038,12 +3038,9 @@ MonoBehaviour:
   m_LookSensitivity: 1
   m_MinPitch: -89
   m_MaxPitch: 89
-  m_InitialFacingReference: {fileID: 0}
-  m_InitialYawOffset: 0
   m_CameraTransform: {fileID: 1851744391}
   m_HandTransform: {fileID: 1819895283}
   m_LockCursor: 1
-  m_UnlockCursorKey: 27
 --- !u!1 &839957867
 GameObject:
   m_ObjectHideFlags: 0
@@ -3621,6 +3618,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Head Gesture Tracker
       objectReference: {fileID: 0}
+    - target: {fileID: 1487231833843506, guid: 26cfdf3e29a04b041ad14213e140ee63, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4080648130178032, guid: 26cfdf3e29a04b041ad14213e140ee63, type: 3}
       propertyPath: m_RootOrder
       value: 6
@@ -3665,6 +3666,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 114038266066095024, guid: 26cfdf3e29a04b041ad14213e140ee63,
+        type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114538970465930898, guid: 26cfdf3e29a04b041ad14213e140ee63,
+        type: 3}
+      propertyPath: m_Target
+      value: 
+      objectReference: {fileID: 1997157564}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3676,7 +3687,7 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 1159772799}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1997157564}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd44c6dc569178941acdfa09c9709388, type: 3}
@@ -7567,6 +7578,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_GameVariableBucket: {fileID: 11400000, guid: c834acfbdfb6ac4458aa482e2982f342,
     type: 2}
+--- !u!1 &1997157564 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1427455318528556, guid: 26cfdf3e29a04b041ad14213e140ee63,
+    type: 3}
+  m_PrefabInstance: {fileID: 1159772799}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1998944798
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,14 +1,14 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using System;
 
 namespace StoryCore.VR
 {
     /// <summary>
-    /// Adapter to provide VRTK-compatible interaction events for Unity XR Interaction Toolkit
-    /// This allows existing VRTK-based code to work with minimal changes
+    /// Adapter to provide VRTK-compatible interaction events for Unity XR Interaction Toolkit.
+    /// Replaces VRTK_InteractableObject - automatically adds XRSimpleInteractable if needed.
     /// </summary>
-    [RequireComponent(typeof(UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable))]
     public class VRInteractionAdapter : MonoBehaviour
     {
         // VRTK-compatible events
@@ -19,17 +19,16 @@ namespace StoryCore.VR
         public event EventHandler<VRInteractionEventArgs> InteractableObjectGrabbed;
         public event EventHandler<VRInteractionEventArgs> InteractableObjectUngrabbed;
 
-        private UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable m_Interactable;
+        private XRBaseInteractable m_Interactable;
 
         private void Awake()
         {
-            m_Interactable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable>();
+            m_Interactable = GetComponent<XRBaseInteractable>();
 
+            // Auto-add XRSimpleInteractable if no interactable exists
             if (m_Interactable == null)
             {
-                Debug.LogError("VRInteractionAdapter: No XRBaseInteractable component found. Add XRSimpleInteractable or XRGrabInteractable.");
-                enabled = false;
-                return;
+                m_Interactable = gameObject.AddComponent<XRSimpleInteractable>();
             }
 
             // Subscribe to XR Interaction Toolkit events
@@ -56,10 +55,9 @@ namespace StoryCore.VR
             var eventArgs = CreateEventArgs(args.interactorObject);
 
             // XRI combines Use and Grab into a single "select" action
-            // Fire both events for VRTK compatibility
             InteractableObjectUsed?.Invoke(this, eventArgs);
 
-            if (m_Interactable is UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable)
+            if (m_Interactable is XRGrabInteractable)
             {
                 InteractableObjectGrabbed?.Invoke(this, eventArgs);
             }
@@ -70,7 +68,7 @@ namespace StoryCore.VR
             var eventArgs = CreateEventArgs(args.interactorObject);
             InteractableObjectUnused?.Invoke(this, eventArgs);
 
-            if (m_Interactable is UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable)
+            if (m_Interactable is XRGrabInteractable)
             {
                 InteractableObjectUngrabbed?.Invoke(this, eventArgs);
             }
